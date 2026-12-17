@@ -261,6 +261,8 @@ const Reports: React.FC = () => {
   const currentMarker = useRef<AirdropType | null>(null);
   //position of mouse
   const [position, setPosition] = useState(new LatLng(0, 0, 0));
+  //is currently dragging a marker
+  const firstBatchArrived = useRef(false);
   //enter handler
   useEffect(() => {
     /**
@@ -436,6 +438,12 @@ const Reports: React.FC = () => {
           rejected: d["rejected"],
           id: d["id"],
         };
+        // move to location on detection only if its the very first time
+        // a detection appeared
+        if (!firstBatchArrived.current) {
+          setMapLoc([d["location"].Latitude, d["location"].Longitude]);
+          firstBatchArrived.current = true;
+        }
         datapoints.push(detection);
       }
       const addition: Cluster = {
@@ -476,6 +484,12 @@ const Reports: React.FC = () => {
               rejected: d["rejected"],
               id: d["id"],
             };
+            // move to location on detection only if its the very first time
+            // a detection appeared
+            if (!firstBatchArrived.current) {
+              setMapLoc([d["location"].Latitude, d["location"].Longitude]);
+              firstBatchArrived.current = true;
+            }
             datapoints.push(detection);
           }
           const addition: Cluster = {
